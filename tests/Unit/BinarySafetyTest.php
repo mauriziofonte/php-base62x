@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mfonte\Base62x\Test\Unit;
 
 use Mfonte\Base62x\Base62x;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Every payload must survive a round-trip byte-for-byte, with every combination of options.
@@ -33,6 +34,7 @@ class BinarySafetyTest extends TestCase
     /**
      * @dataProvider payloadProvider
      */
+    #[DataProvider('payloadProvider')]
     public function testPlainRoundTrip(string $payload): void
     {
         $encoded = Base62x::encode($payload)->get();
@@ -44,6 +46,7 @@ class BinarySafetyTest extends TestCase
     /**
      * @dataProvider payloadProvider
      */
+    #[DataProvider('payloadProvider')]
     public function testCompressedRoundTrip(string $payload): void
     {
         foreach ([['gzip', 'gzip'], ['gzip', 'zlib'], ['gzip', 'deflate'], ['huffman', null]] as [$algo, $encoding]) {
@@ -57,6 +60,7 @@ class BinarySafetyTest extends TestCase
     /**
      * @dataProvider payloadProvider
      */
+    #[DataProvider('payloadProvider')]
     public function testEncryptedRoundTrip(string $payload): void
     {
         foreach (['ascii key', "binary\x00\xFFkey", '0'] as $key) {

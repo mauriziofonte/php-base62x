@@ -7,6 +7,7 @@ namespace Mfonte\Base62x\Test\Unit;
 use Mfonte\Base62x\Base62x;
 use Mfonte\Base62x\Exception\InvalidParam;
 use Mfonte\Base62x\Exception\DecodeException;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 class TypedGettersTest extends TestCase
 {
@@ -62,6 +63,7 @@ class TypedGettersTest extends TestCase
     /**
      * @requires extension sodium
      */
+    #[RequiresPhpExtension('sodium')]
     public function testIsValidDoesNotNeedTheKey(): void
     {
         self::assertTrue(Base62x::isValid(Base62x::encode('foo')->encrypt('key', Base62x::CIPHER_XCHACHA20_POLY1305)->get()));

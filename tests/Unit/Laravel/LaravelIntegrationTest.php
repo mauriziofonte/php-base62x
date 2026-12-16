@@ -13,12 +13,15 @@ use Mfonte\Base62x\Laravel\Base62xFactory;
 use Mfonte\Base62x\Exception\CryptException;
 use Mfonte\Base62x\Laravel\Casts\Base62xCast;
 use Mfonte\Base62x\Laravel\Rules\Base62xRule;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Mfonte\Base62x\Laravel\Base62xServiceProvider;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Mfonte\Base62x\Laravel\Facades\Base62x as Base62xFacade;
 
 /**
  * @requires extension sodium
  */
+#[RequiresPhpExtension('sodium')]
 class LaravelIntegrationTest extends TestCase
 {
     private const KEY = 'base64:0123456789abcdefghijklmnopqrstuvwxyzABCDEFG=';
@@ -98,6 +101,7 @@ class LaravelIntegrationTest extends TestCase
     /**
      * @dataProvider castModeProvider
      */
+    #[DataProvider('castModeProvider')]
     public function testCast(string $mode): void
     {
         $cast = new Base62xCast($mode);

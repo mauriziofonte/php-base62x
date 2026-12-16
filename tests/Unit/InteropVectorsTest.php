@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mfonte\Base62x\Test\Unit;
 
 use Mfonte\Base62x\Base62x;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The output must be identical to the reference implementations of Base62x (PHP, Python, JavaScript):
@@ -31,6 +32,7 @@ class InteropVectorsTest extends TestCase
     /**
      * @dataProvider vectorProvider
      */
+    #[DataProvider('vectorProvider')]
     public function testEncodeMatchesTheReferenceImplementation(string $input, string $encoded): void
     {
         self::assertSame($encoded, Base62x::encode($input)->getString());
@@ -39,6 +41,7 @@ class InteropVectorsTest extends TestCase
     /**
      * @dataProvider vectorProvider
      */
+    #[DataProvider('vectorProvider')]
     public function testDecodeMatchesTheReferenceImplementation(string $input, string $encoded): void
     {
         self::assertSame($input, Base62x::decode($encoded)->getString());

@@ -8,6 +8,7 @@ use Mfonte\Base62x\Base62x;
 use Mfonte\Base62x\Exception\InvalidParam;
 use Mfonte\Base62x\Exception\DecodeException;
 use Mfonte\Base62x\Exception\Base62xException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ValidationTest extends TestCase
 {
@@ -27,6 +28,7 @@ class ValidationTest extends TestCase
      *
      * @param mixed $payload
      */
+    #[DataProvider('invalidEncodePayloadProvider')]
     public function testInvalidPayloadsAreRejected($payload): void
     {
         $this->expectException(InvalidParam::class);
@@ -78,6 +80,7 @@ class ValidationTest extends TestCase
     /**
      * @dataProvider malformedInputProvider
      */
+    #[DataProvider('malformedInputProvider')]
     public function testMalformedInputThrowsDecodeException(string $input): void
     {
         $this->expectException(DecodeException::class);

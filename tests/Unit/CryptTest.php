@@ -7,6 +7,7 @@ namespace Mfonte\Base62x\Test\Unit;
 use Mfonte\Base62x\Base62x;
 use Mfonte\Base62x\Encryption\Crypt;
 use Mfonte\Base62x\Exception\CryptException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class CryptTest extends TestCase
 {
@@ -53,6 +54,7 @@ class CryptTest extends TestCase
     /**
      * @dataProvider rejectedCipherProvider
      */
+    #[DataProvider('rejectedCipherProvider')]
     public function testInsecureOrUnsupportedCiphersAreRejected(string $cipher): void
     {
         $this->expectException(CryptException::class);

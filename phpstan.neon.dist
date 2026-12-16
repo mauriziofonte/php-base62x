@@ -3,3 +3,14 @@ parameters:
     paths:
         - src
         - tests
+    # Public methods validate their input at runtime (signatures stay untyped for PHP 7.2), and the Laravel
+    # service provider must also work with a bare container: PHPDoc types document, they do not guarantee.
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # Tests carry both the docblock metadata (PHPUnit 8.5/9) and the attributes (PHPUnit 10+):
+        # the attribute classes exist only when PHPUnit 10+ is installed.
+        -
+            message: '#^Attribute class PHPUnit\\Framework\\Attributes\\\w+ does not exist\.$#'
+            identifier: attribute.notFound
+            path: tests/*
+            reportUnmatched: false

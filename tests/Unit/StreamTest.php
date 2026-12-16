@@ -7,6 +7,7 @@ namespace Mfonte\Base62x\Test\Unit;
 use Mfonte\Base62x\Base62x;
 use Mfonte\Base62x\Exception\InvalidParam;
 use Mfonte\Base62x\Exception\DecodeException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class StreamTest extends TestCase
 {
@@ -48,6 +49,7 @@ class StreamTest extends TestCase
     /**
      * @dataProvider payloadProvider
      */
+    #[DataProvider('payloadProvider')]
     public function testRoundTrip(string $payload, int $chunkSize): void
     {
         $input = self::memoryStream($payload);

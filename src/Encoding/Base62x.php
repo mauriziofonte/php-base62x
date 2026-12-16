@@ -362,7 +362,11 @@ class Base62x
             while (\count($symbols) < 4 && $i < $length) {
                 $char = $input[$i++];
                 if ($char === self::XTAG) {
-                    $next = $input[$i++] ?? '';
+                    if ($i >= $length) {
+                        // a trailing escape tag without the escaped symbol
+                        throw new DecodeException();
+                    }
+                    $next = $input[$i++];
                     if ($next !== '1' && $next !== '2' && $next !== '3') {
                         throw new DecodeException();
                     }

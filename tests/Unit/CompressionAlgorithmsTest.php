@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mfonte\Base62x\Test\Unit;
 
 use Mfonte\Base62x\Base62x;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Mfonte\Base62x\Exception\CompressionException;
 
 class CompressionAlgorithmsTest extends TestCase
@@ -22,6 +23,7 @@ class CompressionAlgorithmsTest extends TestCase
     /**
      * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testRoundTrip(string $algo, string $extension): void
     {
         if (!\extension_loaded($extension)) {
@@ -40,6 +42,7 @@ class CompressionAlgorithmsTest extends TestCase
     /**
      * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testRoundTripWithEncryption(string $algo, string $extension): void
     {
         if (!\extension_loaded($extension)) {
@@ -53,6 +56,7 @@ class CompressionAlgorithmsTest extends TestCase
     /**
      * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testMissingExtensionIsReportedEarly(string $algo, string $extension): void
     {
         if (\extension_loaded($extension)) {
@@ -66,6 +70,7 @@ class CompressionAlgorithmsTest extends TestCase
     /**
      * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testCorruptedDataIsRejected(string $algo, string $extension): void
     {
         if (!\extension_loaded($extension)) {

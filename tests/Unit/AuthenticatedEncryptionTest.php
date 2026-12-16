@@ -6,11 +6,14 @@ namespace Mfonte\Base62x\Test\Unit;
 
 use Mfonte\Base62x\Base62x;
 use Mfonte\Base62x\Exception\CryptException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Mfonte\Base62x\Encryption\AuthenticatedCrypt;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 /**
  * @requires extension sodium
  */
+#[RequiresPhpExtension('sodium')]
 class AuthenticatedEncryptionTest extends TestCase
 {
     private const KEY = 'a-long-random-application-key-0123456789';
@@ -27,6 +30,7 @@ class AuthenticatedEncryptionTest extends TestCase
     /**
      * @dataProvider cipherProvider
      */
+    #[DataProvider('cipherProvider')]
     public function testRoundTrip(string $cipher): void
     {
         foreach (['a', self::allBytes(), 'Caffè ☕'] as $payload) {
@@ -38,6 +42,7 @@ class AuthenticatedEncryptionTest extends TestCase
     /**
      * @dataProvider cipherProvider
      */
+    #[DataProvider('cipherProvider')]
     public function testRoundTripWithCompressionAndArrays(string $cipher): void
     {
         $payload = ['route' => 'homepage', 'pagination' => ['currPage' => 1, 'maxPages' => 2]];

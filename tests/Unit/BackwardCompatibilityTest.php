@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mfonte\Base62x\Test\Unit;
 
 use Mfonte\Base62x\Base62x;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Payloads produced by previous releases of the library must keep decoding to the same value:
@@ -31,6 +32,7 @@ class BackwardCompatibilityTest extends TestCase
     /**
      * @dataProvider legacyVectorProvider
      */
+    #[DataProvider('legacyVectorProvider')]
     public function testLegacyPayloadsStillDecode(string $encoded): void
     {
         self::assertSame(self::PAYLOAD, Base62x::decode($encoded)->get());
