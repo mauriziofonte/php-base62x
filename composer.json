@@ -74,6 +74,30 @@
         }
     },
     "config": {
+        "audit": {
+            "ignore": {
+                "GHSA-5m4p-gmwq-gpww": {
+                    "apply": "block",
+                    "reason": "nesbot/carbon is a dev-only dependency of illuminate/support (Laravel integration tests). Every Carbon 2 release is affected and only Carbon 3 is patched, while Laravel 7-10 (the only ones installable on PHP < 8.2) require Carbon 2."
+                },
+                "GHSA-2v85-79j8-g549": {
+                    "apply": "block",
+                    "reason": "nesbot/carbon is a dev-only dependency of illuminate/support (Laravel integration tests). Every Carbon 2 release is affected and only Carbon 3 is patched, while Laravel 7-10 (the only ones installable on PHP < 8.2) require Carbon 2."
+                },
+                "GHSA-v37r-475v-c294": {
+                    "apply": "block",
+                    "reason": "vlucas/phpdotenv is a dev-only dependency (env() helper of Laravel 7, the only Laravel installable on PHP 7.2). Every 4.x release is affected and only 5.8.1+ is patched, while Laravel 7 requires 4.x."
+                },
+                "GHSA-3jfq-76j9-qmgg": {
+                    "apply": "block",
+                    "reason": "vlucas/phpdotenv is a dev-only dependency (env() helper of Laravel 7, the only Laravel installable on PHP 7.2). Every 4.x release is affected and only 5.8.1+ is patched, while Laravel 7 requires 4.x."
+                },
+                "GHSA-cj75-hrg2-rf88": {
+                    "apply": "block",
+                    "reason": "vlucas/phpdotenv is a dev-only dependency (env() helper of Laravel 7, the only Laravel installable on PHP 7.2). Every 4.x release is affected and only 5.7.0+ is patched, while Laravel 7 requires 4.x."
+                }
+            }
+        },
         "sort-packages": true
     },
     "minimum-stability": "stable",
